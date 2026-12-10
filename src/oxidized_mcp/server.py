@@ -73,29 +73,56 @@ except Exception as e:
 
 auth_provider = build_auth_provider(TRANSPORT_CONFIG)
 
+# The instructions deliberately name no tool that READ_ONLY_MODE or
+# OXIDIZED_DISABLED_TAGS can withhold. The client already sends the model the
+# tools it can call; a second, static list here contradicts that one whenever
+# tools are hidden, and a model trusts a list of tool names over a caveat in
+# front of it.
+_READ_ONLY_NOTICE = (
+    "## This server is running in READ-ONLY mode\n"
+    "It cannot change anything in Oxidized, whatever the user confirms: no "
+    "write tool is registered. Changes must be made by an operator outside "
+    "this server.\n\n"
+)
+
+_INSTRUCTIONS = (
+    "This MCP server exposes tools for Oxidized, a network device configuration "
+    "backup tool, through its oxidized-web REST API.\n\n"
+    "Its tools cover managed devices (nodes, filtered by group, model or last run "
+    "status, and their last backup run), backup health across all devices (failures, "
+    "devices never backed up, stale last runs), the latest backed-up configurations "
+    "(paged by lines, and searchable by regular expression or literal text) and "
+    "configuration version history (stored versions, the configuration at a "
+    "version, diffs between two versions; requires the Oxidized git output). The "
+    "server configuration decides which of them you can call: your tool list is the "
+    "authority, not this description.\n\n"
+    "Guidelines:\n"
+    "- Node names are case-sensitive. When a name is ambiguous or unknown, look the "
+    "device up by partial name or IP first.\n"
+    "- For large configurations, page with offset/next_offset instead of requesting "
+    "everything at once."
+)
+
+_WRITE_GUIDANCE = (
+    "\n\nOperations:\n"
+    "- Queuing an immediate backup of a device only queues it; check the node's last "
+    "run afterwards for the result.\n"
+    "- Reloading the node list re-reads it from its source."
+)
+
+
+def _build_instructions() -> str:
+    """Assemble the server instructions for the configuration actually in force."""
+    if OXIDIZED_CONFIG.read_only_mode:
+        return _READ_ONLY_NOTICE + _INSTRUCTIONS
+    return _INSTRUCTIONS + _WRITE_GUIDANCE
+
+
 # Initialize FastMCP server
 mcp = FastMCP(
     name="Oxidized MCP Server",
     version=__version__,
-    instructions=(
-        "You are an assistant with access to the Oxidized MCP Server, exposing tools to "
-        "interact with Oxidized, a network device configuration backup tool, through its "
-        "oxidized-web REST API.\n\n"
-        "Available Capabilities:\n"
-        "1. Nodes: List and filter managed devices (by group, model, last run status), find devices "
-        "by partial name or IP, and inspect a single device's last backup run.\n"
-        "2. Backup Health: Summarise backup status across all devices - failures, devices never "
-        "backed up and devices whose last run is stale.\n"
-        "3. Configurations: Read the latest backed-up configuration of a device (paged by lines) and "
-        "search all configurations for a regular expression or literal text.\n"
-        "4. Version History: List a device's stored configuration versions, read the configuration at "
-        "a given version and diff two versions (requires the Oxidized git output).\n"
-        "5. Operations: Queue an immediate backup of a device and reload the node list from its source.\n\n"
-        "Guidelines:\n"
-        "- Node names are case-sensitive. When a name is ambiguous or unknown, use find_nodes first.\n"
-        "- For large configurations, page with offset/next_offset instead of requesting everything at once.\n"
-        "- trigger_node_backup only queues the backup; check get_node afterwards for the result."
-    ),
+    instructions=_build_instructions(),
     auth=auth_provider,
 )
 

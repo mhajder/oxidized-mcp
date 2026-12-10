@@ -9,6 +9,7 @@ see them.
 import importlib
 import importlib.metadata
 import logging
+import re
 import sys
 from unittest.mock import MagicMock
 
@@ -103,6 +104,40 @@ async def test_disabled_tags_hide_matching_tools(load_server):
     assert "list_node_versions" not in names
     assert "trigger_node_backup" not in names
     assert "list_nodes" in names
+
+
+@pytest.mark.parametrize(
+    "env",
+    [
+        {"READ_ONLY_MODE": "true"},
+        {"OXIDIZED_DISABLED_TAGS": "search,diff"},
+        {"OXIDIZED_DISABLED_TAGS": "node"},
+    ],
+)
+@pytest.mark.asyncio
+async def test_instructions_name_no_withheld_tool(load_server, env):
+    """A model offers a write it cannot call when the instructions list it."""
+    every_tool = await tool_names(load_server())
+    server = load_server(**env)
+    withheld = every_tool - await tool_names(server)
+    words = set(re.findall(r"\w+", server.mcp.instructions))
+
+    assert withheld
+    assert not withheld & words
+
+
+def test_read_only_instructions_state_the_limit_as_fact(load_server):
+    server = load_server(register_tools=False, READ_ONLY_MODE="true")
+
+    assert "whatever the user confirms" in " ".join(server.mcp.instructions.split())
+    assert "Operations:" not in server.mcp.instructions
+
+
+def test_write_guidance_only_when_writes_are_possible(load_server):
+    server = load_server(register_tools=False)
+
+    assert "READ-ONLY" not in server.mcp.instructions
+    assert "Operations:" in server.mcp.instructions
 
 
 @pytest.mark.parametrize(
