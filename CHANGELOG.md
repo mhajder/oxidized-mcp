@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/mhajder/oxidized-mcp/compare/v0.3.0...v0.3.1) (2026-12-10)
+
+
+### 📦 Build
+
+* **deps:** bump astral-sh/uv ([#44](https://github.com/mhajder/oxidized-mcp/issues/44)) ([b1e2dfb](https://github.com/mhajder/oxidized-mcp/commit/b1e2dfbc89162e7b0c85ffad810a968e1166047f))
+* **deps:** bump the uv-dependencies group across 1 directory with 3 updates ([#48](https://github.com/mhajder/oxidized-mcp/issues/48)) ([dd15863](https://github.com/mhajder/oxidized-mcp/commit/dd15863cd559dd0f94ff0f366571625592363821))
+
 ## [0.3.0](https://github.com/mhajder/oxidized-mcp/compare/v0.2.2...v0.3.0) (2026-11-28)
 
 
