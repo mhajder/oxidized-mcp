@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/mhajder/oxidized-mcp/compare/v0.3.1...v0.3.2) (2026-12-11)
+
+
+### 🐛 Bug Fixes
+
+* **server:** stop listing tools in the MCP instructions ([3dab603](https://github.com/mhajder/oxidized-mcp/commit/3dab603a8753b1acb6800886529ca0b914af3b82))
+
 ## [0.3.1](https://github.com/mhajder/oxidized-mcp/compare/v0.3.0...v0.3.1) (2026-12-10)
 
 
