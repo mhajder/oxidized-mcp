@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.2](https://github.com/mhajder/oxidized-mcp/compare/v0.3.1...v0.3.2) (2026-12-20)
+
+
+### 🐛 Bug Fixes
+
+* **server:** stop listing tools in the MCP instructions ([3dab603](https://github.com/mhajder/oxidized-mcp/commit/3dab603a8753b1acb6800886529ca0b914af3b82))
+
+
+### 📦 Build
+
+* **deps:** bump the docker group across 1 directory with 2 updates ([#56](https://github.com/mhajder/oxidized-mcp/issues/56)) ([729b1bc](https://github.com/mhajder/oxidized-mcp/commit/729b1bc0cb185b0c3a5b231e07db76984a5fb487))
+* **deps:** update dependencies ([3b2429d](https://github.com/mhajder/oxidized-mcp/commit/3b2429d26991cc522cd227ab60ad9244fb9ce9e2))
+* require Python 3.12 or newer ([46e4f94](https://github.com/mhajder/oxidized-mcp/commit/46e4f94b6572c199eefd9a3af3462ad9456de94b))
+
 ## [0.3.1](https://github.com/mhajder/oxidized-mcp/compare/v0.3.0...v0.3.1) (2026-12-10)
 
 
